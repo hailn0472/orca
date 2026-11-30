@@ -3657,7 +3657,10 @@ html.native-shell .app-layout {
   box-sizing: border-box;
 }
 
+/* Above Monaco's .view-lines layer, which otherwise covers view zones and swallows clicks. */
 .orca-git-gutter-peek {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   height: 100%;

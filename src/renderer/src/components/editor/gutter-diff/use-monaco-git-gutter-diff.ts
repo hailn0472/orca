@@ -1,10 +1,7 @@
 import { useEffect } from 'react'
 import type { editor, IDisposable } from 'monaco-editor'
-import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
-import { translate } from '@/i18n/i18n'
 import { getRuntimeGitDiff } from '@/runtime/source-control/git/runtime-git-diff-client'
-import { stageRuntimeGitContent } from '@/runtime/source-control/git/runtime-git-working-tree-client'
 import { canUseChangesModeForFile } from '../view-mode/editor-panel-file-mode'
 import { splitBlameLines } from '../blame/blame-line-mapping'
 import { openFileById, resolveGitBlameTarget, type GitBlameTarget } from '../blame/git-blame-target'
@@ -23,6 +20,7 @@ import {
 } from './git-gutter-decorations'
 import { buildGitGutterRevertEdit } from './git-gutter-buffer-edits'
 import { createGitGutterPeekZone } from './git-gutter-peek-zone'
+import { stageGitGutterContent } from './git-gutter-stage-change'
 import { gitGutterStatusSignature, isGitGutterFileUntracked } from './git-gutter-file-status'
 import {
   GIT_GUTTER_PEEK_OPEN_CONTEXT_KEY,
@@ -190,21 +188,16 @@ export function useMonacoGitGutterDiff(params: {
       const content = applyHunkToBaseline(base.lines, model.getLinesContent(), hunk).join(base.eol)
       busy = true
       renderPeek()
-      try {
-        await stageRuntimeGitContent(base.target.git, base.target.relativePath, content)
-        if (!disposed) {
-          closePeek()
-          load()
-        }
-      } catch (error) {
-        toast.error(translate('editor.gitGutter.stageFailed', 'Could not stage the change'), {
-          description: error instanceof Error ? error.message : String(error)
-        })
-      } finally {
-        busy = false
-        if (!disposed && peekLine !== null) {
-          renderPeek()
-        }
+      const staged = await stageGitGutterContent(base.target, content)
+      busy = false
+      if (disposed) {
+        return
+      }
+      if (staged) {
+        closePeek()
+        load()
+      } else if (peekLine !== null) {
+        renderPeek()
       }
     }
 
