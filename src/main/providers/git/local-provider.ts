@@ -18,6 +18,7 @@ import {
   readRebaseAutoStash
 } from '../../git/source-control/mutations/git-conflict-operation'
 import { continueRebase } from '../../git/source-control/mutations/rebase-continue'
+import { stageFileContent } from '../../git/source-control/mutations/stage-file-content'
 import {
   bulkDiscardChanges,
   discardChanges
@@ -102,6 +103,8 @@ export function createLocalGitProvider(options: LocalGitProviderOptions = {}): L
     getBlame: (worktreePath, filePath, knownHeadOid) =>
       getBlame(worktreePath, filePath, base, knownHeadOid),
     stageFile: (worktreePath, filePath) => stageFile(worktreePath, filePath, interactive),
+    stageFileContent: (worktreePath, filePath, content) =>
+      stageFileContent(worktreePath, filePath, content, interactive),
     resolveConflict: (worktreePath, filePath, resolution) =>
       resolveConflict(worktreePath, filePath, resolution, interactive),
     unstageFile: (worktreePath, filePath) => unstageFile(worktreePath, filePath, interactive),

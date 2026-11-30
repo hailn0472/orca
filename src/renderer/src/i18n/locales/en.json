@@ -768,6 +768,22 @@
         "refreshFile": "refresh file",
         "revertFile": "revert file"
       }
+    },
+    "gitGutter": {
+      "changeCount": "{{index}} of {{total}} changes",
+      "stageChange": "Stage change",
+      "revertChange": "Revert change",
+      "previousChange": "Previous change",
+      "nextChange": "Next change",
+      "close": "Close",
+      "stageFailed": "Could not stage the change",
+      "showNextChange": "Show Next Change",
+      "showPreviousChange": "Show Previous Change",
+      "goToNextChange": "Go to Next Change",
+      "goToPreviousChange": "Go to Previous Change",
+      "stageChangeAtCursor": "Stage Change at Cursor",
+      "revertChangeAtCursor": "Revert Change at Cursor",
+      "closePeek": "Close Change Peek"
     }
   },
   "githubChecks": {
@@ -1575,7 +1591,13 @@
       "inlineBlameKeywordBlame": "blame",
       "inlineBlameKeywordGit": "git",
       "inlineBlameKeywordAuthor": "author",
-      "inlineBlameKeywordAnnotation": "annotation"
+      "inlineBlameKeywordAnnotation": "annotation",
+      "gitGutterTitle": "Git change markers",
+      "gitGutterDescription": "Mark added, changed and deleted lines in the gutter. Click a marker to review, stage or revert the change.",
+      "gitGutterKeywordGutter": "gutter",
+      "gitGutterKeywordDiff": "diff",
+      "gitGutterKeywordChanges": "changes",
+      "gitGutterKeywordGit": "git"
     },
     "openInApp": {
       "preset": {

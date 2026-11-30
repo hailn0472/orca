@@ -30,6 +30,30 @@ export async function stageRuntimeGitPath(
   )
 }
 
+/** Stage one change: the file's index entry becomes `content`; the working tree is untouched. */
+export async function stageRuntimeGitContent(
+  context: RuntimeGitContext,
+  filePath: string,
+  content: string
+): Promise<void> {
+  const target = context.target
+  if (target.kind === 'local' || !context.worktreeId) {
+    await window.api.git.stageContent({
+      worktreePath: resolveLocalWorktreePath(context),
+      filePath,
+      content,
+      connectionId: context.connectionId
+    })
+    return
+  }
+  await callRuntimeRpc(
+    target,
+    'git.stageContent',
+    { worktree: toRuntimeWorktreeSelector(context.worktreeId), filePath, content },
+    { timeoutMs: 15_000 }
+  )
+}
+
 export async function resolveRuntimeGitConflict(
   context: RuntimeGitContext,
   filePath: string,

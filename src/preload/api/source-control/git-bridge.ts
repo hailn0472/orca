@@ -248,6 +248,7 @@ export const gitApi = {
   }): Promise<void> => ipcRenderer.invoke('git:cancelGeneratePullRequestFields', args),
   stage: (args: { worktreePath: string; filePath: string; connectionId?: string }): Promise<void> =>
     ipcRenderer.invoke('git:stage', args),
+  stageContent: (args) => ipcRenderer.invoke('git:stageContent', args),
   resolveConflict: (args: {
     worktreePath: string
     filePath: string

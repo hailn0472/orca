@@ -891,6 +891,7 @@ import {
   GitRefs,
   GitResolveConflict,
   GitSequencer,
+  GitStageContent,
   GitStatusParams,
   GitSubmoduleStatus,
   WorktreeSelector as WorktreeSelectorOfGitCoreParams
@@ -1731,6 +1732,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'git.sequencerAbort': GitSequencer,
   'git.sequencerContinue': GitSequencer,
   'git.stage': GitFilePath,
+  'git.stageContent': GitStageContent,
   'git.status': GitStatusParams,
   'git.submoduleStatus': GitSubmoduleStatus,
   'git.switchBranch': GitSwitchBranch,

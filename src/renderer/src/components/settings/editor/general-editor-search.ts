@@ -137,6 +137,19 @@ export const getGeneralEditorSearchDescriptors = createLocalizedCatalog(() => [
       ...translateSearchKeyword('settings.general.inlineBlameKeywordAnnotation', 'annotation')
     ]
   }),
+  generalSetting(GENERAL_SETTING_ANCHORS.gitGutter, {
+    title: translate('settings.general.gitGutterTitle', 'Git change markers'),
+    description: translate(
+      'settings.general.gitGutterDescription',
+      'Mark added, changed and deleted lines in the gutter. Click a marker to review, stage or revert the change.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('settings.general.gitGutterKeywordGutter', 'gutter'),
+      ...translateSearchKeyword('settings.general.gitGutterKeywordDiff', 'diff'),
+      ...translateSearchKeyword('settings.general.gitGutterKeywordChanges', 'changes'),
+      ...translateSearchKeyword('settings.general.gitGutterKeywordGit', 'git')
+    ]
+  }),
   generalSetting(GENERAL_SETTING_ANCHORS.markdownView, {
     title: translate('auto.components.settings.general.search.0f9304f821', 'Default Markdown view'),
     description: translate(

@@ -76,6 +76,7 @@ export type IGitProvider = {
   ): Promise<GitDiffResult>
   getBlame(worktreePath: string, filePath: string, knownHeadOid?: string): Promise<GitBlameResult>
   stageFile(worktreePath: string, filePath: string): Promise<void>
+  stageFileContent(worktreePath: string, filePath: string, content: string): Promise<void>
   resolveConflict(
     worktreePath: string,
     filePath: string,

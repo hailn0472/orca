@@ -27,6 +27,7 @@ import { useMonacoContentSyncBridge } from '../model-lifetime/buffer-text/use-mo
 import { useMonacoMarkdownAnnotations } from '../markdown-source-tools/monaco/use-monaco-markdown-annotations'
 import { useMonacoEditorDecorations } from './use-monaco-editor-decorations'
 import { useMonacoGitBlame } from '../blame/use-monaco-git-blame'
+import { useMonacoGitGutterDiff } from '../gutter-diff/use-monaco-git-gutter-diff'
 import { useMonacoEditorMount } from './use-monaco-editor-mount'
 import { snapshotMonacoViewState } from './monaco-view-state-persistence'
 import { MonacoMarkdownAnnotationOverlay } from '../markdown-source-tools/monaco/MonacoMarkdownAnnotationOverlay'
@@ -211,6 +212,13 @@ export default function MonacoEditor({
     fileId,
     passiveMirror,
     inlineEnabled: settings?.editorInlineBlame === true
+  })
+
+  useMonacoGitGutterDiff({
+    mountedEditor,
+    fileId,
+    passiveMirror,
+    enabled: settings?.editorGitGutter !== false
   })
 
   const decorations = useMonacoEditorDecorations({

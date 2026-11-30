@@ -57,6 +57,15 @@ export const GitFilePath = lazyZodSchema(() =>
   })
 )
 
+// Empty content is a valid index entry (every line removed), so only a missing string is refused.
+export const GitStageContent = lazyZodSchema(() =>
+  GitFilePath.extend({
+    content: z
+      .unknown()
+      .refine((v): v is string => typeof v === 'string', { message: 'Missing file content' })
+  })
+)
+
 export const GitResolveConflict = lazyZodSchema(() =>
   GitFilePath.extend({
     resolution: z.enum(CONFLICT_RESOLUTIONS)

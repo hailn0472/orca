@@ -16,6 +16,7 @@ import {
   GitContinueRebase,
   GitFilePath,
   GitResolveConflict,
+  GitStageContent,
   GitForkSync,
   GitHistory,
   GitRefs,
@@ -208,6 +209,13 @@ export const GIT_METHODS = [
     params: GitFilePath,
     handler: async (params, { runtime }) =>
       runtime.stageRuntimeGitPath(params.worktree, params.filePath)
+  }),
+  defineMethod({
+    name: 'git.stageContent',
+    permission: 'workspace',
+    params: GitStageContent,
+    handler: async (params, { runtime }) =>
+      runtime.stageRuntimeGitContent(params.worktree, params.filePath, params.content)
   }),
   defineMethod({
     name: 'git.bulkStage',

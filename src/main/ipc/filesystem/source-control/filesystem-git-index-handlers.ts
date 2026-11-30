@@ -12,6 +12,7 @@ import {
   discardChanges,
   bulkDiscardChanges
 } from '../../../git/source-control/mutations/discard-changes'
+import { stageFileContent } from '../../../git/source-control/mutations/stage-file-content'
 import { resolveRegisteredWorktreePath } from '../../worktrees/removal/registered-worktree-roots-cache'
 import {
   getLocalGitOptionsForRegisteredWorktree,
@@ -33,21 +34,47 @@ export function registerFilesystemGitIndexHandlers(
   ipc: IpcHandleRegistrar = ipcMain
 ): void {
   const { store } = context
+  // Stage and stage-content resolve one file the same way: registered worktree, contained path.
+  const resolveIndexFileTarget = async (args: {
+    worktreePath: string
+    filePath: string
+    connectionId?: string
+  }) => {
+    requireReachableGitRoute(getConnectionExecutionHostId(args.connectionId))
+    const worktreePath = await resolveRegisteredWorktreePath(args.worktreePath, store)
+    const filePath = validateGitRelativeFilePath(worktreePath, args.filePath)
+    const gitOptions = getLocalGitOptionsForRegisteredWorktree(
+      store,
+      args.worktreePath,
+      worktreePath
+    )
+    return { worktreePath, filePath, gitOptions }
+  }
   ipc.handle(
     'git:stage',
     async (
       _event,
       args: { worktreePath: string; filePath: string; connectionId?: string }
     ): Promise<void> => {
-      requireReachableGitRoute(getConnectionExecutionHostId(args.connectionId))
-      const worktreePath = await resolveRegisteredWorktreePath(args.worktreePath, store)
-      const filePath = validateGitRelativeFilePath(worktreePath, args.filePath)
-      const gitOptions = getLocalGitOptionsForRegisteredWorktree(
-        store,
-        args.worktreePath,
-        worktreePath
-      )
+      const { worktreePath, filePath, gitOptions } = await resolveIndexFileTarget(args)
       await stageFile(worktreePath, filePath, { ...gitOptions, admissionTier: 'interactive' })
+    }
+  )
+
+  ipc.handle(
+    'git:stageContent',
+    async (
+      _event,
+      args: { worktreePath: string; filePath: string; content: string; connectionId?: string }
+    ): Promise<void> => {
+      if (typeof args.content !== 'string') {
+        throw new Error('Missing file content')
+      }
+      const { worktreePath, filePath, gitOptions } = await resolveIndexFileTarget(args)
+      await stageFileContent(worktreePath, filePath, args.content, {
+        ...gitOptions,
+        admissionTier: 'interactive'
+      })
     }
   )
 

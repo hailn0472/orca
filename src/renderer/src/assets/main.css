@@ -3607,6 +3607,101 @@ html.native-shell .app-layout {
   background: color-mix(in srgb, var(--destructive) 8%, transparent);
 }
 
+/* Quick-diff gutter marks: buffer changes since the index; click one for the peek. */
+.monaco-editor .orca-git-gutter {
+  cursor: pointer;
+}
+
+.monaco-editor .orca-git-gutter-added,
+.monaco-editor .orca-git-gutter-modified {
+  width: 3px !important;
+  margin-left: 3px;
+  transition: width 80ms ease-out;
+}
+
+.monaco-editor .margin-view-overlays:hover .orca-git-gutter-added,
+.monaco-editor .margin-view-overlays:hover .orca-git-gutter-modified {
+  width: 6px !important;
+}
+
+.monaco-editor .orca-git-gutter-added {
+  background: var(--git-decoration-added);
+}
+
+.monaco-editor .orca-git-gutter-modified {
+  background: var(--git-decoration-modified);
+}
+
+.monaco-editor .orca-git-gutter-deleted {
+  width: 8px !important;
+  margin-left: 3px;
+}
+
+.monaco-editor .orca-git-gutter-deleted::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid var(--git-decoration-deleted);
+}
+
+.monaco-editor .orca-git-gutter-deleted-top::after {
+  bottom: auto;
+  top: -4px;
+}
+
+.orca-git-gutter-peek-zone {
+  padding: 4px 24px 4px 0;
+  box-sizing: border-box;
+}
+
+.orca-git-gutter-peek {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--git-decoration-modified);
+  border-radius: 6px;
+  background: var(--background);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.orca-git-gutter-peek-kind-added {
+  border-top-color: var(--git-decoration-added);
+}
+
+.orca-git-gutter-peek-kind-deleted {
+  border-top-color: var(--git-decoration-deleted);
+}
+
+.orca-git-gutter-peek-body {
+  flex: 1;
+  overflow: auto;
+}
+
+.orca-git-gutter-peek-line {
+  display: flex;
+  padding-right: 8px;
+}
+
+.orca-git-gutter-peek-sign {
+  width: 20px;
+  flex-shrink: 0;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.orca-git-gutter-peek-removed {
+  background: var(--diff-removed-background);
+}
+
+.orca-git-gutter-peek-added {
+  background: var(--diff-added-background);
+}
+
 /* Inline git blame after the cursor line; injected text, so selection and copy ignore it. */
 .monaco-editor .orca-git-blame-inline {
   color: var(--muted-foreground);
